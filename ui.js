@@ -465,9 +465,10 @@ $("verbe-validate").addEventListener("click", submitVerbe);
 $("hp-habille").addEventListener("click", ()=>submitHabille("habille"));
 $("hp-pyjama").addEventListener("click", ()=>submitHabille("pyjama"));
 $("word-listen").addEventListener("click", ()=>{
-  if(!S.word) return;
-  speakText(S.word.mot);
-  S.spoken=true; render();
+  const it = itemDictee();
+  if(!it) return;
+  speakText(it.mot);
+  S.spoken = true; render();
 });
 document.addEventListener("keydown",e=>{
   if($("settings").classList.contains("show") || $("profiles").classList.contains("show") || $("filous").classList.contains("show") || $("avatarcreate").classList.contains("show")) return;

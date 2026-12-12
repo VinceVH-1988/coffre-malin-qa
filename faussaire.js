@@ -28,13 +28,35 @@ function construireSeance(nbMots){
   return tirage.concat(phrases);
 }
 function itemDictee(){ return (S.seance||[])[S.seanceIdx] || null; }
+/* Synthèse vocale. Deux précautions apprises à l'usage :
+   - la liste des voix n'est pas toujours prête au premier appel, d'où le rechargement différé ;
+   - sur Safari, annuler puis parler dans la foulée coupe la nouvelle phrase : on n'annule
+     que s'il y a vraiment quelque chose en cours, et on laisse passer un tick. */
+let voixFr = null;
+function chargerVoix(){
+  try{
+    const voix = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+    voixFr = voix.find(v=>/^fr/i.test(v.lang)) || null;
+  }catch(e){ voixFr = null; }
+}
+if(typeof window !== "undefined" && "speechSynthesis" in window){
+  chargerVoix();
+  try{ window.speechSynthesis.addEventListener("voiceschanged", chargerVoix); }
+  catch(e){ window.speechSynthesis.onvoiceschanged = chargerVoix; }
+}
 function speakText(text){
   try{
     if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined") return false;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "fr-FR"; u.rate = 0.85;
-    window.speechSynthesis.speak(u);
+    const synth = window.speechSynthesis;
+    if(!voixFr) chargerVoix();
+    const dire = ()=>{
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "fr-FR"; u.rate = 0.85;
+      if(voixFr) u.voice = voixFr;
+      synth.speak(u);
+    };
+    if(synth.speaking || synth.pending){ synth.cancel(); setTimeout(dire, 60); }
+    else dire();
     return true;
   }catch(e){ return false; }
 }
