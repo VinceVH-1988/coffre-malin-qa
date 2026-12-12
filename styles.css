@@ -6,6 +6,13 @@
   --panel:#fbf7ec; --panel-ink:#1c2633; --key:#ffffff; --key-ink:#1f3a5f; --key-shadow:#b9c5d2;
   --sheet:#ffffff; --chip:#eef2f6;
   --cursive:"Playwrite BE WAL","Segoe Script",cursive;
+  /* Playwrite monte à 1,42 em au-dessus de la ligne de base (l, b, d) et descend à 0,92 em
+     en dessous (p, j, g) : il lui faut 2,85 em d'interligne pour qu'aucune lettre ne soit
+     rognée. Toute zone en cursive utilise cette valeur. */
+  --cursive-lh:2.85;
+  /* Pour un texte sur plusieurs lignes, il suffit que l'interligne couvre l'encre
+     (1,424 + 0,924 = 2,35 em) pour que deux lignes voisines ne se touchent pas. */
+  --cursive-lh-multi:2.35;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -137,6 +144,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .mode:active{transform:translateY(4px);box-shadow:0 2px 0 var(--key-shadow)}
 .mode.infini{background:var(--teal)}
 .mode.montre{background:var(--red)}
+.mode.cent{background:var(--mustard);color:var(--ink)}
+.mode.dictee{background:var(--navy)}
 .mode-name{font-size:clamp(1.2rem,3.4dvh,1.6rem);font-weight:700}
 .mode-desc{font-size:clamp(.85rem,2.1dvh,1rem);opacity:.92}
 .home-info{font-size:clamp(.75rem,1.8dvh,.9rem);color:var(--muted);text-align:center;max-width:40ch;flex:none}
@@ -261,7 +270,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .plist .pbtns{display:flex;gap:8px;flex:none}
 .plist .pbtn{font:inherit;font-size:.85rem;border:2px solid var(--ink);border-radius:999px;padding:5px 10px;background:var(--sheet);cursor:pointer}
 .plist .pbtn.danger{color:var(--red)}
-.cursive-sample{font-family:var(--cursive);font-size:1.4rem}
+.cursive-sample{font-family:var(--cursive);font-size:1.4rem;line-height:var(--cursive-lh)}
 .settings,.profiles,.filous,.avatarcreate{max-width:100vw;overflow-x:hidden}
 .settings .inner,.avatarcreate .inner{overflow-wrap:anywhere}
 .field{flex-wrap:wrap}
@@ -275,10 +284,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .listen-btn{margin:6px auto 0;display:inline-block}
 .word-note{min-height:1.1em;font-size:.82rem;color:#5b6878;margin-top:2px}
 .cursive{font-family:var(--cursive)}
-.word-zones{display:flex;flex-wrap:nowrap;white-space:nowrap;justify-content:center;align-items:baseline;gap:2px;font-size:min(1.6rem,9cqw);color:var(--panel-ink);line-height:1.2;padding:4px 6px;width:100%;max-width:100%;overflow:hidden}
+.word-zones{display:flex;flex-wrap:nowrap;white-space:nowrap;justify-content:center;align-items:baseline;gap:2px;font-size:min(1.35rem,7.5cqw);color:var(--panel-ink);line-height:var(--cursive-lh);padding:0 6px;width:100%;max-width:100%;overflow:hidden}
 .word-zones span{white-space:pre}
+/* Une phrase dictée est trop longue pour tenir sur une ligne : elle passe à la ligne
+   au lieu d'être réduite jusqu'à l'illisible. */
+.word-zones.phrase{flex-wrap:wrap;white-space:normal;font-size:min(1.05rem,5.6cqw)}
+.word-zones.phrase span{white-space:normal}
 .word-zones .blankzone{display:inline-flex;align-items:center;justify-content:center;min-width:.9em;padding:0 .1em;border-bottom:3px solid var(--mustard);color:var(--mustard);font-weight:700}
-.word-zones .zonebtn{font:inherit;font-family:var(--cursive);font-size:inherit;line-height:1.2;color:var(--panel-ink);background:none;border:none;border-bottom:3px solid transparent;padding:0 .05em;cursor:pointer;min-width:.5em;min-height:1.2em}
+.word-zones .zonebtn{font:inherit;font-family:var(--cursive);font-size:inherit;line-height:var(--cursive-lh);color:var(--panel-ink);background:none;border:none;border-bottom:3px solid transparent;padding:0 .05em;cursor:pointer;min-width:.5em;min-height:1.2em}
+.word-zones .blankzone{line-height:var(--cursive-lh)}
 .word-zones .zonebtn:hover,.word-zones .zonebtn:focus-visible{border-bottom-color:var(--mustard)}
 .word-zones .zonebtn:active{transform:translateY(2px)}
 .choice-pad{display:none;width:100%;flex:none}
@@ -294,10 +308,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .vx-btn.vx-false{background:var(--red)}
 
 /* ---------- Le Déguiseur ---------- */
-.sentence-zone{flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.3em;font-size:min(1.35rem,7cqw);color:var(--panel-ink);line-height:1.5;padding:4px 10px;width:100%;max-width:100%;word-break:normal;overflow-wrap:normal}
+.sentence-zone{flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.3em;font-size:min(1.15rem,6cqw);color:var(--panel-ink);line-height:var(--cursive-lh-multi);padding:0 10px;width:100%;max-width:100%;word-break:normal;overflow-wrap:normal}
 .sentence-zone span{white-space:pre}
 .hlverb{display:inline-block;border:3px solid var(--red);border-radius:8px;padding:0 .15em;color:var(--red);font-weight:700;white-space:pre}
-.tokbtn{font:inherit;font-family:var(--cursive);font-size:inherit;line-height:1.5;color:var(--panel-ink);background:none;border:none;border-bottom:3px solid transparent;padding:0 .05em;cursor:pointer}
+.tokbtn{font:inherit;font-family:var(--cursive);font-size:inherit;line-height:var(--cursive-lh-multi);color:var(--panel-ink);background:none;border:none;border-bottom:3px solid transparent;padding:0 .05em;cursor:pointer}
 .tokbtn:hover,.tokbtn:focus-visible{border-bottom-color:var(--mustard)}
 .tokbtn.selected{border-bottom-color:var(--mustard);color:var(--mustard);font-weight:700}
 .tokbtn:active{transform:translateY(2px)}
@@ -307,9 +321,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .hp-btn{font:inherit;font-size:1.05rem;font-weight:700;padding:12px 20px;border-radius:14px;border:3px solid var(--ink);
   background:var(--key);color:var(--key-ink);box-shadow:0 4px 0 var(--key-shadow);cursor:pointer}
 .hp-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--key-shadow)}
+.hp-btn.juste{background:var(--teal);color:#fff}
+.hp-btn.faux{background:var(--red);color:#fff}
+#dictee-pad2{display:none;flex-wrap:wrap}
+#dictee-pad2.show{display:flex}
+
+/* ---------- Complément de 100 ---------- */
+.progress.presse{color:var(--red);font-weight:700}
 
 /* ---------- Madame Pagaille : l'ordre alphabétique ---------- */
-.pagaille-zone{flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:4px;width:100%;max-width:100%;padding:2px 4px;
+.pagaille-zone{flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;column-gap:5px;row-gap:15px;width:100%;max-width:100%;padding:2px 4px;
   font-size:min(.85rem,4.6cqw);line-height:1.05;color:var(--panel-ink)}
 .pag-vide{font-size:.95rem;opacity:.75;text-align:center;width:100%}
 .pag-consigne{font-size:max(12px,4.4cqw);line-height:1.3;text-align:center;width:100%;padding:2px 6px}
@@ -323,14 +344,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
   border-radius:999px;min-width:1.5em;height:1.5em;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .pagaille-pad{display:none;flex-direction:column;gap:8px;width:100%;flex:none;align-items:center}
 .pagaille-pad.show{display:flex}
-.pag-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.pag-bank{display:flex;flex-wrap:wrap;justify-content:center;column-gap:8px;row-gap:16px;width:100%}
 .pag-bank .pag-mot{font-size:1.05rem;padding:8px 16px}
 #pagaille-validate:disabled{opacity:.45;box-shadow:none;transform:none;cursor:default}
 
 /* ---------- Le Déguiseur : habiller les verbes ---------- */
 .conj-pronom{font-weight:700;color:var(--teal)}
 .conj-fleche{opacity:.55;padding:0 .35em;font-weight:700}
-.conj-inf{font-family:var(--cursive)}
+.conj-inf{font-family:var(--cursive);line-height:var(--cursive-lh-multi)}
 .conj-dit{opacity:.75;padding-right:.1em}
 .conj-radical{opacity:.75}
 

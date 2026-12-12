@@ -5,7 +5,8 @@ const VILLAIN = {
   mul:{name:"Le Tricheur des Tables", art:"tables"}, div:{name:"Le Tricheur des Tables", art:"tables"},
   faussaire:{name:"Le Faussaire", art:"faussaire_mot"},
   deguiseur:{name:"Le Déguiseur", art:"deguiseur"},
-  pagaille:{name:"Madame Pagaille", art:"pagaille"}
+  pagaille:{name:"Madame Pagaille", art:"pagaille"},
+  voleur:{name:"Le Voleur de S", art:"voleur"}
 };
 const SYM = {add:"+", sub:"−", mul:"x", div:":"};
 const FORMS = {
@@ -13,8 +14,9 @@ const FORMS = {
   sub:{ "u-u":["U − U",[2,9],[2,9]], "du-u":["DU − U",[11,99],[2,9]], "du-du":["DU − DU",[20,99],[11,89]], "cdu-du":["CDU − DU",[100,999],[11,99]], "cdu-cdu":["CDU − CDU",[200,999],[100,899]] }
 };
 const PASS = {avec:"Avec", sans:"Sans", mix:"Mélangé"};
+/* centTemps : secondes laissées à l'enfant pour chaque calcul du mode « Complément de 100 ». */
 const DEFAULT_RETENUES = {
-  code:"5472", target:6, reward:"feu",
+  code:"5472", target:6, reward:"feu", centTemps:15,
   add:{on:true, forms:["du+u"], pass:"avec", max:null},
   sub:{on:true, forms:["du-u"], pass:"avec", max:null}
 };
@@ -32,16 +34,19 @@ const DEFAULT_DEGUISEUR_HABILLER = { code:"5472", target:6, reward:"feu", series
 /* Madame Pagaille : « series » contient ici les niveaux de difficulté, c'est-à-dire la lettre
    qu'il faut comparer pour ranger les mots (1 = 1re lettre, 2 = 2e lettre, 3 = 3e lettre). */
 const DEFAULT_PAGAILLE_ACTIVITY = { code:"5472", target:6, reward:"feu", series:[1,2] };
+/* Le Voleur de S : le nombre du nom (fiche F15 de l'école). */
+const DEFAULT_VOLEUR_ACTIVITY = { code:"5472", target:6, reward:"feu", series:[1] };
 const DEFAULT_MENTEUR_CFG = { themes:["temps"] };
 /* mode: "none" (par défaut, pas de limite), "global" (une limite commune à tous les filous du profil)
    ou "perFilou" (une limite propre à chaque filou). bonus : minutes offertes à chaque déblocage parent. */
-const DEFAULT_MINUTEUR = { mode:"none", global:20, perFilou:{retenues:20, tables:20, mix:20, faussaire:20, deguiseur:20, pagaille:20, menteur:20}, bonus:15 };
+const DEFAULT_MINUTEUR = { mode:"none", global:20, perFilou:{retenues:20, tables:20, mix:20, faussaire:20, deguiseur:20, pagaille:20, voleur:20, menteur:20}, bonus:15 };
 const DEFAULTS_BY_FILOU = {
   retenues:DEFAULT_RETENUES, tables:DEFAULT_TABLES, mix:DEFAULT_MIX,
   faussaire_dictee:DEFAULT_FAUSSAIRE_ACTIVITY, faussaire_trou:DEFAULT_FAUSSAIRE_ACTIVITY, faussaire_correction:DEFAULT_FAUSSAIRE_ACTIVITY,
   deguiseur_verbe:DEFAULT_DEGUISEUR_ACTIVITY, deguiseur_habille:DEFAULT_DEGUISEUR_ACTIVITY, deguiseur_infinitif:DEFAULT_DEGUISEUR_ACTIVITY,
   deguiseur_habiller:DEFAULT_DEGUISEUR_HABILLER,
   pagaille_ordre:DEFAULT_PAGAILLE_ACTIVITY, pagaille_intrus:DEFAULT_PAGAILLE_ACTIVITY,
+  voleur_nombre:DEFAULT_VOLEUR_ACTIVITY, voleur_marque:DEFAULT_VOLEUR_ACTIVITY,
   menteur:DEFAULT_MENTEUR_CFG
 };
 const CFG_STORE_KEY = {
@@ -50,6 +55,7 @@ const CFG_STORE_KEY = {
   deguiseur_verbe:"coffre-cfg-deguiseur-verbe", deguiseur_habille:"coffre-cfg-deguiseur-habille", deguiseur_infinitif:"coffre-cfg-deguiseur-infinitif",
   deguiseur_habiller:"coffre-cfg-deguiseur-habiller",
   pagaille_ordre:"coffre-cfg-pagaille-ordre", pagaille_intrus:"coffre-cfg-pagaille-intrus",
+  voleur_nombre:"coffre-cfg-voleur-nombre", voleur_marque:"coffre-cfg-voleur-marque",
   menteur:"coffre-cfg-menteur"
 };
 
@@ -61,10 +67,11 @@ const FILOUS = [
   {id:"deguiseur", nom:"Le Déguiseur", domaine:"Trouver le verbe, habillé ou en pyjama, l'infinitif", art:"deguiseur", ready:true, kind:"deguiseur", categorie:"francais"},
   {id:"faussaire", nom:"Le Faussaire", domaine:"Dictée, trou et corrections", art:"faussaire_mot", ready:true, kind:"faussaire", categorie:"francais"},
   {id:"pagaille", nom:"Madame Pagaille", domaine:"L'ordre alphabétique : ranger et trouver l'intrus", art:"pagaille", ready:true, kind:"pagaille", categorie:"francais"},
+  {id:"voleur", nom:"Le Voleur de S", domaine:"Le nombre du nom : singulier ou pluriel, et la marque du pluriel", art:"voleur", ready:true, kind:"voleur", categorie:"francais"},
   {id:"menteur", nom:"Le Menteur", domaine:"Quiz d'éveil, vrai ou faux", art:"menteur", ready:true, kind:"menteur", categorie:"eveil"}
 ];
 const FILOU_KIND = Object.fromEntries(FILOUS.map(f=>[f.id, f.kind]));
-const MULTI_ACTIVITY_FILOUS = new Set(["faussaire","deguiseur","pagaille"]);
+const MULTI_ACTIVITY_FILOUS = new Set(["faussaire","deguiseur","pagaille","voleur"]);
 function currentKind(){ return MULTI_ACTIVITY_FILOUS.has(S.filou) ? S.activite : FILOU_KIND[S.filou]; }
 const FAUSSAIRE_ACTIVITIES = [
   {id:"dictee", nom:"Dictée", desc:"Écoute le mot et écris-le au clavier."},
@@ -84,7 +91,11 @@ const PAGAILLE_ACTIVITIES = [
 /* Niveaux de Madame Pagaille : la lettre qu'il faut comparer pour ranger (l'école dit « la 1re lettre,
    puis la 2e, puis la 3e, et ainsi de suite », fiche F11). */
 const PAGAILLE_NIVEAU_LABEL = {1:"1re lettre", 2:"2e lettre", 3:"3e lettre"};
-const ACTIVITIES_BY_FILOU = {faussaire: FAUSSAIRE_ACTIVITIES, deguiseur: DEGUISEUR_ACTIVITIES, pagaille: PAGAILLE_ACTIVITIES};
+const VOLEUR_ACTIVITIES = [
+  {id:"nombre", nom:"Singulier ou pluriel ?", desc:"Dis si le nom est au singulier ou au pluriel."},
+  {id:"marque", nom:"La bonne terminaison", desc:"Rends au nom la lettre que le Voleur a prise : s, x, ou rien."}
+];
+const ACTIVITIES_BY_FILOU = {faussaire: FAUSSAIRE_ACTIVITIES, deguiseur: DEGUISEUR_ACTIVITIES, pagaille: PAGAILLE_ACTIVITIES, voleur: VOLEUR_ACTIVITIES};
 const MENTEUR_THEME_LABEL = {temps:"Temps : saisons et mois", belgique:"Éveil : la Belgique", toussaint:"Éveil : Toussaint et fête des morts"};
 const CATEGORIES = [["calcul","Calcul"],["francais","Français"],["eveil","Éveil"]];
 function buildEpreuveTabs(deguiseurFusionOn){
@@ -165,7 +176,7 @@ const KB_ROWS = [
   ["a","b","c","d","e","f","g","h","i"],
   ["j","k","l","m","n","o","p","q","r"],
   ["s","t","u","v","w","x","y","z"],
-  ["é","è","ê","à","ù","â","î","ï","ô","ç","œ","'","-"]
+  ["é","è","ê","ë","à","ù","â","î","ï","ô","ç","œ","'","-"]
 ];
 function buildKeyboard(el, onKey, onBackspace){
   el.innerHTML = "";

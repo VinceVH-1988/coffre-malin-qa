@@ -35,8 +35,8 @@
         <div class="calc" id="calc"></div>
         <button type="button" class="btn listen-btn" id="word-listen" style="display:none">Écouter</button>
         <div class="answer empty" id="answer" aria-live="polite"></div>
-        <div class="word-note" id="word-note" aria-live="polite"></div>
         <div class="word-zones cursive" id="word-zones" style="display:none"></div>
+        <div class="word-note" id="word-note" aria-live="polite"></div>
         <div class="sentence-zone cursive" id="sentence-zone" style="display:none"></div>
         <div class="pagaille-zone" id="pagaille-zone" style="display:none"></div>
         <div class="progress" id="progress"></div>
@@ -60,6 +60,12 @@
     <div class="choices" id="word-choices"></div>
   </div>
 
+  <div class="verbe-pad" id="dictee-pad2">
+    <button type="button" class="btn teal" id="dic-ecrit">J'ai écrit</button>
+    <button type="button" class="hp-btn juste" id="dic-juste">J'avais juste</button>
+    <button type="button" class="hp-btn faux" id="dic-faux">J'avais faux</button>
+  </div>
+
   <div class="verbe-pad" id="verbe-pad">
     <button type="button" class="btn teal" id="verbe-validate">Valider</button>
   </div>
@@ -67,6 +73,11 @@
   <div class="pagaille-pad" id="pagaille-pad">
     <div class="pag-bank" id="pagaille-mots"></div>
     <button type="button" class="btn teal" id="pagaille-validate">Valider</button>
+  </div>
+
+  <div class="habille-pad" id="nombre-pad">
+    <button type="button" class="hp-btn" id="vn-singulier">Singulier</button>
+    <button type="button" class="hp-btn" id="vn-pluriel">Pluriel</button>
   </div>
 
   <div class="habille-pad" id="habille-pad">
@@ -85,6 +96,10 @@
     <button class="mode" id="go-coffre"><span class="mode-name">Mode coffre</span><span class="mode-desc" id="desc-coffre"></span></button>
     <button class="mode infini" id="go-infini"><span class="mode-name">Mode infini</span><span class="mode-desc" id="desc-infini"></span></button>
     <button class="mode montre" id="go-montre"><span class="mode-name">Contre la montre</span><span class="mode-desc" id="desc-montre"></span></button>
+    <button class="mode cent" id="go-cent"><span class="mode-name">Complément de 100</span><span class="mode-desc" id="desc-cent"></span></button>
+    <button class="mode dictee" id="go-d10"><span class="mode-name">10 mots</span><span class="mode-desc" id="desc-d10"></span></button>
+    <button class="mode dictee" id="go-d20"><span class="mode-name">20 mots</span><span class="mode-desc" id="desc-d20"></span></button>
+    <button class="mode dictee" id="go-d30"><span class="mode-name">30 mots</span><span class="mode-desc" id="desc-d30"></span></button>
   </div>
   <div class="home-info" id="home-info"></div>
   <div class="foot"><button class="parent-link" id="home-back">Filous</button><button class="parent-link" data-pin>Réglages</button></div>
@@ -253,6 +268,11 @@
         <div class="field"><input id="s-sub-max" type="number" inputmode="numeric" min="3" max="999" placeholder="ex. 20"></div>
       </div>
     </div>
+    <div class="group" id="g-cent" data-tab="retenues">
+      <div class="group-head"><h3>Complément de 100</h3></div>
+      <div class="sub">Le calcul arrive toujours à 100 (73 + ? = 100) et l'enfant cherche le nombre qui manque. Ce mode a sa propre série et son propre record ; il ne dépend pas des nombres réglés ci-dessus.</div>
+      <div class="field"><label for="s-cent-temps">Secondes par calcul</label><input id="s-cent-temps" type="number" inputmode="numeric" min="3" max="120" placeholder="15"></div>
+    </div>
     <div class="group" id="g-mul" data-tab="tables">
       <div class="group-head"><h3>Multiplications</h3><label class="switch"><input type="checkbox" data-op="mul" aria-label="Multiplications"><span></span></label></div>
       <div class="group-body">
@@ -308,6 +328,16 @@
       <div class="group-head" style="margin-top:10px"><h3 style="font-size:1rem">Radical déjà écrit</h3><label class="switch"><input type="checkbox" id="s-radical-preecrit" aria-label="Radical déjà écrit"><span></span></label></div>
       <div class="sub">Le début du verbe est posé par l'app : l'enfant n'écrit que la terminaison. Si désactivé, il écrit le verbe habillé en entier.</div>
     </div>
+    <div class="group" id="g-voleur-nombre" data-tab="voleur:nombre">
+      <div class="group-head"><h3>Singulier ou pluriel ?</h3></div>
+      <div class="sub">Séries actives pour ce profil</div>
+      <div class="chips" data-list="voleur:nombre-series"></div>
+    </div>
+    <div class="group" id="g-voleur-marque" data-tab="voleur:marque">
+      <div class="group-head"><h3>La bonne terminaison</h3></div>
+      <div class="sub">Séries actives pour ce profil</div>
+      <div class="chips" data-list="voleur:marque-series"></div>
+    </div>
     <div class="group" id="g-pagaille-ordre" data-tab="pagaille:ordre">
       <div class="group-head"><h3>Le grand livre en désordre</h3></div>
       <div class="sub">Jusqu'à quelle lettre il faut comparer pour ranger</div>
@@ -341,6 +371,7 @@
 <script src="deguiseur.js"></script>
 <script src="menteur.js"></script>
 <script src="pagaille.js"></script>
+<script src="voleur.js"></script>
 <script src="ui.js"></script>
 <script src="boot.js"></script>
 </body>

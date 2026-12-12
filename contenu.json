@@ -1,6 +1,6 @@
 {
- "version": "0.9.0",
- "date": "2026-11-28",
+ "version": "0.13.0",
+ "date": "2026-12-12",
  "dictee": [
   {
    "mot": "lundi",
@@ -494,6 +494,133 @@
    "mot": "un âne",
    "serie": 9,
    "piege": "â, ss au féminin (une ânesse)"
+  },
+  {
+   "mot": "la fête de Noël",
+   "serie": 10,
+   "piege": "ê sur fête ; Noël prend une majuscule et un tréma sur le e"
+  },
+  {
+   "mot": "ensemble",
+   "serie": 10,
+   "piege": "en au début, puis em devant b"
+  },
+  {
+   "mot": "la photo",
+   "serie": 10,
+   "piege": "ph qui chante f, s du pluriel"
+  },
+  {
+   "mot": "aimer",
+   "serie": 10,
+   "piege": "ai, infinitif en er"
+  },
+  {
+   "mot": "ma famille",
+   "serie": 10,
+   "piege": "ill"
+  },
+  {
+   "mot": "partager",
+   "serie": 10,
+   "piege": "infinitif en er, g qui chante j devant le e"
+  },
+  {
+   "mot": "un moment formidable",
+   "serie": 10,
+   "piege": "t muet à la fin de moment"
+  },
+  {
+   "mot": "joyeux",
+   "serie": 10,
+   "piege": "y, eux au masculin qui devient euse au féminin"
+  },
+  {
+   "mot": "merci",
+   "serie": 10,
+   "piege": "c qui chante s"
+  },
+  {
+   "mot": "je t'aime",
+   "serie": 10,
+   "piege": "apostrophe : t' mis pour te"
+  },
+  {
+   "mot": "Pendant les vacances, les élèves se reposent.",
+   "serie": 1,
+   "piege": "vacances : c puis s du pluriel ; élèves : é puis è",
+   "type": "phrase",
+   "niveau": 2
+  },
+  {
+   "mot": "Je dessine une œuvre comme un artiste.",
+   "serie": 2,
+   "piege": "dessine : ss ; œuvre : le œ collé",
+   "type": "phrase",
+   "niveau": 1
+  },
+  {
+   "mot": "Tu imagines une nouvelle pièce de théâtre.",
+   "serie": 2,
+   "piege": "imagines : s de la 2e personne ; théâtre : th et â",
+   "type": "phrase",
+   "niveau": 2
+  },
+  {
+   "mot": "Il habite dans une grande ville.",
+   "serie": 3,
+   "piege": "habite : h muet ; ville : ll",
+   "type": "phrase",
+   "niveau": 1
+  },
+  {
+   "mot": "Je colle un timbre sur mon enveloppe.",
+   "serie": 3,
+   "piege": "colle : ll ; timbre : im devant b ; enveloppe : pp",
+   "type": "phrase",
+   "niveau": 2
+  },
+  {
+   "mot": "J'utilise les instruments de mesure.",
+   "serie": 5,
+   "piege": "instruments : in, t muet, s du pluriel",
+   "type": "phrase",
+   "niveau": 1
+  },
+  {
+   "mot": "En troisième année, je découvre six familles de grandeurs.",
+   "serie": 5,
+   "piege": "troisième : è ; année : nn puis ée ; familles : ill",
+   "type": "phrase",
+   "niveau": 2
+  },
+  {
+   "mot": "Je regarde l'heure sur ma montre.",
+   "serie": 6,
+   "piege": "heure : h muet ; l'heure : apostrophe",
+   "type": "phrase",
+   "niveau": 1
+  },
+  {
+   "mot": "Saint-Nicolas nous apporte des bonbons.",
+   "serie": 9,
+   "piege": "Saint-Nicolas : majuscules et trait d'union ; bonbons : n devant b, s du pluriel",
+   "type": "phrase",
+   "niveau": 1
+  },
+  {
+   "mot": "J'aime partager des moments joyeux en famille.",
+   "serie": 10,
+   "piege": "moments : t muet et s du pluriel ; joyeux : y et x ; famille : ill",
+   "type": "phrase",
+   "niveau": 1
+  },
+  {
+   "mot": "Nous aimons faire des photos tous ensemble.",
+   "serie": 10,
+   "piege": "photos : ph et s du pluriel ; ensemble : em devant b, et jamais de s",
+   "type": "phrase",
+   "niveau": 2
   }
  ],
  "deguiseur": [
@@ -10973,6 +11100,244 @@
     "c"
    ],
    "faux": "une ânese"
+  },
+  {
+   "mot": "la fête de Noël",
+   "serie": 10,
+   "piege": "ê sur fête",
+   "zones": [
+    "la f",
+    "ê",
+    "te de Noël"
+   ],
+   "blank": 1,
+   "choices": [
+    "ê",
+    "e",
+    "è"
+   ],
+   "faux": "la fete de Noël"
+  },
+  {
+   "mot": "la fête de Noël",
+   "serie": 10,
+   "piege": "tréma sur le e de Noël",
+   "zones": [
+    "la fête de No",
+    "ë",
+    "l"
+   ],
+   "blank": 1,
+   "choices": [
+    "ë",
+    "e",
+    "é"
+   ],
+   "faux": "la fête de Noel"
+  },
+  {
+   "mot": "ensemble",
+   "serie": 10,
+   "piege": "em devant b",
+   "zones": [
+    "ens",
+    "em",
+    "ble"
+   ],
+   "blank": 1,
+   "choices": [
+    "em",
+    "en",
+    "am"
+   ],
+   "faux": "ensenble"
+  },
+  {
+   "mot": "la photo",
+   "serie": 10,
+   "piege": "ph qui chante f",
+   "zones": [
+    "la ",
+    "ph",
+    "oto"
+   ],
+   "blank": 1,
+   "choices": [
+    "ph",
+    "f",
+    "v"
+   ],
+   "faux": "la foto"
+  },
+  {
+   "mot": "les photos",
+   "serie": 10,
+   "piege": "s du pluriel",
+   "zones": [
+    "les photo",
+    "s",
+    ""
+   ],
+   "blank": 1,
+   "choices": [
+    "s",
+    "x",
+    "t"
+   ],
+   "faux": "les photox"
+  },
+  {
+   "mot": "aimer",
+   "serie": 10,
+   "piege": "ai",
+   "zones": [
+    "",
+    "ai",
+    "mer"
+   ],
+   "blank": 1,
+   "choices": [
+    "ai",
+    "è",
+    "ê"
+   ],
+   "faux": "èmer"
+  },
+  {
+   "mot": "ma famille",
+   "serie": 10,
+   "piege": "ill",
+   "zones": [
+    "ma fam",
+    "ill",
+    "e"
+   ],
+   "blank": 1,
+   "choices": [
+    "ill",
+    "y",
+    "i"
+   ],
+   "faux": "ma famye"
+  },
+  {
+   "mot": "partager",
+   "serie": 10,
+   "piege": "g qui chante j",
+   "zones": [
+    "parta",
+    "g",
+    "er"
+   ],
+   "blank": 1,
+   "choices": [
+    "g",
+    "j",
+    "ge"
+   ],
+   "faux": "partajer"
+  },
+  {
+   "mot": "un moment formidable",
+   "serie": 10,
+   "piege": "t muet",
+   "zones": [
+    "un momen",
+    "t",
+    " formidable"
+   ],
+   "blank": 1,
+   "choices": [
+    "t",
+    "d",
+    "s"
+   ],
+   "faux": "un momend formidable"
+  },
+  {
+   "mot": "joyeux",
+   "serie": 10,
+   "piege": "y",
+   "zones": [
+    "jo",
+    "y",
+    "eux"
+   ],
+   "blank": 1,
+   "choices": [
+    "y",
+    "i",
+    "ill"
+   ],
+   "faux": "joieux"
+  },
+  {
+   "mot": "joyeux",
+   "serie": 10,
+   "piege": "x au masculin",
+   "zones": [
+    "joye",
+    "ux",
+    ""
+   ],
+   "blank": 1,
+   "choices": [
+    "ux",
+    "us",
+    "u"
+   ],
+   "faux": "joyeus"
+  },
+  {
+   "mot": "joyeuse",
+   "serie": 10,
+   "piege": "euse au féminin",
+   "zones": [
+    "joy",
+    "euse",
+    ""
+   ],
+   "blank": 1,
+   "choices": [
+    "euse",
+    "euze",
+    "eusse"
+   ],
+   "faux": "joyeuze"
+  },
+  {
+   "mot": "merci",
+   "serie": 10,
+   "piege": "c qui chante s",
+   "zones": [
+    "mer",
+    "c",
+    "i"
+   ],
+   "blank": 1,
+   "choices": [
+    "c",
+    "ç",
+    "s"
+   ],
+   "faux": "merçi"
+  },
+  {
+   "mot": "je t'aime",
+   "serie": 10,
+   "piege": "e final : je t'aime",
+   "zones": [
+    "je t'aim",
+    "e",
+    ""
+   ],
+   "blank": 1,
+   "choices": [
+    "e",
+    "es",
+    "ent"
+   ],
+   "faux": "je t'aimes"
   }
  ],
  "menteur": [
@@ -12466,6 +12831,1254 @@
    "terminaison": "ent",
    "forme": "chantent",
    "serie": 1
+  },
+  {
+   "infinitif": "regarder",
+   "pronom": "je",
+   "radical": "regard",
+   "terminaison": "e",
+   "forme": "regarde",
+   "serie": 1
+  },
+  {
+   "infinitif": "regarder",
+   "pronom": "tu",
+   "radical": "regard",
+   "terminaison": "es",
+   "forme": "regardes",
+   "serie": 1
+  },
+  {
+   "infinitif": "regarder",
+   "pronom": "il",
+   "radical": "regard",
+   "terminaison": "e",
+   "forme": "regarde",
+   "serie": 1
+  },
+  {
+   "infinitif": "regarder",
+   "pronom": "nous",
+   "radical": "regard",
+   "terminaison": "ons",
+   "forme": "regardons",
+   "serie": 1
+  },
+  {
+   "infinitif": "regarder",
+   "pronom": "vous",
+   "radical": "regard",
+   "terminaison": "ez",
+   "forme": "regardez",
+   "serie": 1
+  },
+  {
+   "infinitif": "regarder",
+   "pronom": "ils",
+   "radical": "regard",
+   "terminaison": "ent",
+   "forme": "regardent",
+   "serie": 1
+  },
+  {
+   "infinitif": "jouer",
+   "pronom": "je",
+   "radical": "jou",
+   "terminaison": "e",
+   "forme": "joue",
+   "serie": 1
+  },
+  {
+   "infinitif": "jouer",
+   "pronom": "tu",
+   "radical": "jou",
+   "terminaison": "es",
+   "forme": "joues",
+   "serie": 1
+  },
+  {
+   "infinitif": "jouer",
+   "pronom": "elle",
+   "radical": "jou",
+   "terminaison": "e",
+   "forme": "joue",
+   "serie": 1
+  },
+  {
+   "infinitif": "jouer",
+   "pronom": "nous",
+   "radical": "jou",
+   "terminaison": "ons",
+   "forme": "jouons",
+   "serie": 1
+  },
+  {
+   "infinitif": "jouer",
+   "pronom": "vous",
+   "radical": "jou",
+   "terminaison": "ez",
+   "forme": "jouez",
+   "serie": 1
+  },
+  {
+   "infinitif": "jouer",
+   "pronom": "elles",
+   "radical": "jou",
+   "terminaison": "ent",
+   "forme": "jouent",
+   "serie": 1
+  },
+  {
+   "infinitif": "danser",
+   "pronom": "je",
+   "radical": "dans",
+   "terminaison": "e",
+   "forme": "danse",
+   "serie": 1
+  },
+  {
+   "infinitif": "danser",
+   "pronom": "tu",
+   "radical": "dans",
+   "terminaison": "es",
+   "forme": "danses",
+   "serie": 1
+  },
+  {
+   "infinitif": "danser",
+   "pronom": "il",
+   "radical": "dans",
+   "terminaison": "e",
+   "forme": "danse",
+   "serie": 1
+  },
+  {
+   "infinitif": "danser",
+   "pronom": "nous",
+   "radical": "dans",
+   "terminaison": "ons",
+   "forme": "dansons",
+   "serie": 1
+  },
+  {
+   "infinitif": "danser",
+   "pronom": "vous",
+   "radical": "dans",
+   "terminaison": "ez",
+   "forme": "dansez",
+   "serie": 1
+  },
+  {
+   "infinitif": "danser",
+   "pronom": "ils",
+   "radical": "dans",
+   "terminaison": "ent",
+   "forme": "dansent",
+   "serie": 1
+  },
+  {
+   "infinitif": "dessiner",
+   "pronom": "je",
+   "radical": "dessin",
+   "terminaison": "e",
+   "forme": "dessine",
+   "serie": 1
+  },
+  {
+   "infinitif": "dessiner",
+   "pronom": "tu",
+   "radical": "dessin",
+   "terminaison": "es",
+   "forme": "dessines",
+   "serie": 1
+  },
+  {
+   "infinitif": "dessiner",
+   "pronom": "elle",
+   "radical": "dessin",
+   "terminaison": "e",
+   "forme": "dessine",
+   "serie": 1
+  },
+  {
+   "infinitif": "dessiner",
+   "pronom": "nous",
+   "radical": "dessin",
+   "terminaison": "ons",
+   "forme": "dessinons",
+   "serie": 1
+  },
+  {
+   "infinitif": "dessiner",
+   "pronom": "vous",
+   "radical": "dessin",
+   "terminaison": "ez",
+   "forme": "dessinez",
+   "serie": 1
+  },
+  {
+   "infinitif": "dessiner",
+   "pronom": "elles",
+   "radical": "dessin",
+   "terminaison": "ent",
+   "forme": "dessinent",
+   "serie": 1
+  },
+  {
+   "infinitif": "chercher",
+   "pronom": "je",
+   "radical": "cherch",
+   "terminaison": "e",
+   "forme": "cherche",
+   "serie": 1
+  },
+  {
+   "infinitif": "chercher",
+   "pronom": "tu",
+   "radical": "cherch",
+   "terminaison": "es",
+   "forme": "cherches",
+   "serie": 1
+  },
+  {
+   "infinitif": "chercher",
+   "pronom": "il",
+   "radical": "cherch",
+   "terminaison": "e",
+   "forme": "cherche",
+   "serie": 1
+  },
+  {
+   "infinitif": "chercher",
+   "pronom": "nous",
+   "radical": "cherch",
+   "terminaison": "ons",
+   "forme": "cherchons",
+   "serie": 1
+  },
+  {
+   "infinitif": "chercher",
+   "pronom": "vous",
+   "radical": "cherch",
+   "terminaison": "ez",
+   "forme": "cherchez",
+   "serie": 1
+  },
+  {
+   "infinitif": "chercher",
+   "pronom": "ils",
+   "radical": "cherch",
+   "terminaison": "ent",
+   "forme": "cherchent",
+   "serie": 1
+  },
+  {
+   "infinitif": "trouver",
+   "pronom": "je",
+   "radical": "trouv",
+   "terminaison": "e",
+   "forme": "trouve",
+   "serie": 1
+  },
+  {
+   "infinitif": "trouver",
+   "pronom": "tu",
+   "radical": "trouv",
+   "terminaison": "es",
+   "forme": "trouves",
+   "serie": 1
+  },
+  {
+   "infinitif": "trouver",
+   "pronom": "elle",
+   "radical": "trouv",
+   "terminaison": "e",
+   "forme": "trouve",
+   "serie": 1
+  },
+  {
+   "infinitif": "trouver",
+   "pronom": "nous",
+   "radical": "trouv",
+   "terminaison": "ons",
+   "forme": "trouvons",
+   "serie": 1
+  },
+  {
+   "infinitif": "trouver",
+   "pronom": "vous",
+   "radical": "trouv",
+   "terminaison": "ez",
+   "forme": "trouvez",
+   "serie": 1
+  },
+  {
+   "infinitif": "trouver",
+   "pronom": "elles",
+   "radical": "trouv",
+   "terminaison": "ent",
+   "forme": "trouvent",
+   "serie": 1
+  },
+  {
+   "infinitif": "montrer",
+   "pronom": "je",
+   "radical": "montr",
+   "terminaison": "e",
+   "forme": "montre",
+   "serie": 1
+  },
+  {
+   "infinitif": "montrer",
+   "pronom": "tu",
+   "radical": "montr",
+   "terminaison": "es",
+   "forme": "montres",
+   "serie": 1
+  },
+  {
+   "infinitif": "montrer",
+   "pronom": "il",
+   "radical": "montr",
+   "terminaison": "e",
+   "forme": "montre",
+   "serie": 1
+  },
+  {
+   "infinitif": "montrer",
+   "pronom": "nous",
+   "radical": "montr",
+   "terminaison": "ons",
+   "forme": "montrons",
+   "serie": 1
+  },
+  {
+   "infinitif": "montrer",
+   "pronom": "vous",
+   "radical": "montr",
+   "terminaison": "ez",
+   "forme": "montrez",
+   "serie": 1
+  },
+  {
+   "infinitif": "montrer",
+   "pronom": "ils",
+   "radical": "montr",
+   "terminaison": "ent",
+   "forme": "montrent",
+   "serie": 1
+  },
+  {
+   "infinitif": "fermer",
+   "pronom": "je",
+   "radical": "ferm",
+   "terminaison": "e",
+   "forme": "ferme",
+   "serie": 1
+  },
+  {
+   "infinitif": "fermer",
+   "pronom": "tu",
+   "radical": "ferm",
+   "terminaison": "es",
+   "forme": "fermes",
+   "serie": 1
+  },
+  {
+   "infinitif": "fermer",
+   "pronom": "elle",
+   "radical": "ferm",
+   "terminaison": "e",
+   "forme": "ferme",
+   "serie": 1
+  },
+  {
+   "infinitif": "fermer",
+   "pronom": "nous",
+   "radical": "ferm",
+   "terminaison": "ons",
+   "forme": "fermons",
+   "serie": 1
+  },
+  {
+   "infinitif": "fermer",
+   "pronom": "vous",
+   "radical": "ferm",
+   "terminaison": "ez",
+   "forme": "fermez",
+   "serie": 1
+  },
+  {
+   "infinitif": "fermer",
+   "pronom": "elles",
+   "radical": "ferm",
+   "terminaison": "ent",
+   "forme": "ferment",
+   "serie": 1
+  },
+  {
+   "infinitif": "donner",
+   "pronom": "je",
+   "radical": "donn",
+   "terminaison": "e",
+   "forme": "donne",
+   "serie": 1
+  },
+  {
+   "infinitif": "donner",
+   "pronom": "tu",
+   "radical": "donn",
+   "terminaison": "es",
+   "forme": "donnes",
+   "serie": 1
+  },
+  {
+   "infinitif": "donner",
+   "pronom": "il",
+   "radical": "donn",
+   "terminaison": "e",
+   "forme": "donne",
+   "serie": 1
+  },
+  {
+   "infinitif": "donner",
+   "pronom": "nous",
+   "radical": "donn",
+   "terminaison": "ons",
+   "forme": "donnons",
+   "serie": 1
+  },
+  {
+   "infinitif": "donner",
+   "pronom": "vous",
+   "radical": "donn",
+   "terminaison": "ez",
+   "forme": "donnez",
+   "serie": 1
+  },
+  {
+   "infinitif": "donner",
+   "pronom": "ils",
+   "radical": "donn",
+   "terminaison": "ent",
+   "forme": "donnent",
+   "serie": 1
+  },
+  {
+   "infinitif": "porter",
+   "pronom": "je",
+   "radical": "port",
+   "terminaison": "e",
+   "forme": "porte",
+   "serie": 1
+  },
+  {
+   "infinitif": "porter",
+   "pronom": "tu",
+   "radical": "port",
+   "terminaison": "es",
+   "forme": "portes",
+   "serie": 1
+  },
+  {
+   "infinitif": "porter",
+   "pronom": "elle",
+   "radical": "port",
+   "terminaison": "e",
+   "forme": "porte",
+   "serie": 1
+  },
+  {
+   "infinitif": "porter",
+   "pronom": "nous",
+   "radical": "port",
+   "terminaison": "ons",
+   "forme": "portons",
+   "serie": 1
+  },
+  {
+   "infinitif": "porter",
+   "pronom": "vous",
+   "radical": "port",
+   "terminaison": "ez",
+   "forme": "portez",
+   "serie": 1
+  },
+  {
+   "infinitif": "porter",
+   "pronom": "elles",
+   "radical": "port",
+   "terminaison": "ent",
+   "forme": "portent",
+   "serie": 1
+  },
+  {
+   "infinitif": "marcher",
+   "pronom": "je",
+   "radical": "march",
+   "terminaison": "e",
+   "forme": "marche",
+   "serie": 1
+  },
+  {
+   "infinitif": "marcher",
+   "pronom": "tu",
+   "radical": "march",
+   "terminaison": "es",
+   "forme": "marches",
+   "serie": 1
+  },
+  {
+   "infinitif": "marcher",
+   "pronom": "il",
+   "radical": "march",
+   "terminaison": "e",
+   "forme": "marche",
+   "serie": 1
+  },
+  {
+   "infinitif": "marcher",
+   "pronom": "nous",
+   "radical": "march",
+   "terminaison": "ons",
+   "forme": "marchons",
+   "serie": 1
+  },
+  {
+   "infinitif": "marcher",
+   "pronom": "vous",
+   "radical": "march",
+   "terminaison": "ez",
+   "forme": "marchez",
+   "serie": 1
+  },
+  {
+   "infinitif": "marcher",
+   "pronom": "ils",
+   "radical": "march",
+   "terminaison": "ent",
+   "forme": "marchent",
+   "serie": 1
+  },
+  {
+   "infinitif": "sauter",
+   "pronom": "je",
+   "radical": "saut",
+   "terminaison": "e",
+   "forme": "saute",
+   "serie": 1
+  },
+  {
+   "infinitif": "sauter",
+   "pronom": "tu",
+   "radical": "saut",
+   "terminaison": "es",
+   "forme": "sautes",
+   "serie": 1
+  },
+  {
+   "infinitif": "sauter",
+   "pronom": "elle",
+   "radical": "saut",
+   "terminaison": "e",
+   "forme": "saute",
+   "serie": 1
+  },
+  {
+   "infinitif": "sauter",
+   "pronom": "nous",
+   "radical": "saut",
+   "terminaison": "ons",
+   "forme": "sautons",
+   "serie": 1
+  },
+  {
+   "infinitif": "sauter",
+   "pronom": "vous",
+   "radical": "saut",
+   "terminaison": "ez",
+   "forme": "sautez",
+   "serie": 1
+  },
+  {
+   "infinitif": "sauter",
+   "pronom": "elles",
+   "radical": "saut",
+   "terminaison": "ent",
+   "forme": "sautent",
+   "serie": 1
+  },
+  {
+   "infinitif": "rêver",
+   "pronom": "je",
+   "radical": "rêv",
+   "terminaison": "e",
+   "forme": "rêve",
+   "serie": 1
+  },
+  {
+   "infinitif": "rêver",
+   "pronom": "tu",
+   "radical": "rêv",
+   "terminaison": "es",
+   "forme": "rêves",
+   "serie": 1
+  },
+  {
+   "infinitif": "rêver",
+   "pronom": "il",
+   "radical": "rêv",
+   "terminaison": "e",
+   "forme": "rêve",
+   "serie": 1
+  },
+  {
+   "infinitif": "rêver",
+   "pronom": "nous",
+   "radical": "rêv",
+   "terminaison": "ons",
+   "forme": "rêvons",
+   "serie": 1
+  },
+  {
+   "infinitif": "rêver",
+   "pronom": "vous",
+   "radical": "rêv",
+   "terminaison": "ez",
+   "forme": "rêvez",
+   "serie": 1
+  },
+  {
+   "infinitif": "rêver",
+   "pronom": "ils",
+   "radical": "rêv",
+   "terminaison": "ent",
+   "forme": "rêvent",
+   "serie": 1
+  },
+  {
+   "infinitif": "habiter",
+   "pronom": "j'",
+   "radical": "habit",
+   "terminaison": "e",
+   "forme": "habite",
+   "serie": 1
+  },
+  {
+   "infinitif": "habiter",
+   "pronom": "tu",
+   "radical": "habit",
+   "terminaison": "es",
+   "forme": "habites",
+   "serie": 1
+  },
+  {
+   "infinitif": "habiter",
+   "pronom": "elle",
+   "radical": "habit",
+   "terminaison": "e",
+   "forme": "habite",
+   "serie": 1
+  },
+  {
+   "infinitif": "habiter",
+   "pronom": "nous",
+   "radical": "habit",
+   "terminaison": "ons",
+   "forme": "habitons",
+   "serie": 1
+  },
+  {
+   "infinitif": "habiter",
+   "pronom": "vous",
+   "radical": "habit",
+   "terminaison": "ez",
+   "forme": "habitez",
+   "serie": 1
+  },
+  {
+   "infinitif": "habiter",
+   "pronom": "elles",
+   "radical": "habit",
+   "terminaison": "ent",
+   "forme": "habitent",
+   "serie": 1
+  },
+  {
+   "infinitif": "visiter",
+   "pronom": "je",
+   "radical": "visit",
+   "terminaison": "e",
+   "forme": "visite",
+   "serie": 1
+  },
+  {
+   "infinitif": "visiter",
+   "pronom": "tu",
+   "radical": "visit",
+   "terminaison": "es",
+   "forme": "visites",
+   "serie": 1
+  },
+  {
+   "infinitif": "visiter",
+   "pronom": "il",
+   "radical": "visit",
+   "terminaison": "e",
+   "forme": "visite",
+   "serie": 1
+  },
+  {
+   "infinitif": "visiter",
+   "pronom": "nous",
+   "radical": "visit",
+   "terminaison": "ons",
+   "forme": "visitons",
+   "serie": 1
+  },
+  {
+   "infinitif": "visiter",
+   "pronom": "vous",
+   "radical": "visit",
+   "terminaison": "ez",
+   "forme": "visitez",
+   "serie": 1
+  },
+  {
+   "infinitif": "visiter",
+   "pronom": "ils",
+   "radical": "visit",
+   "terminaison": "ent",
+   "forme": "visitent",
+   "serie": 1
+  },
+  {
+   "infinitif": "raconter",
+   "pronom": "je",
+   "radical": "racont",
+   "terminaison": "e",
+   "forme": "raconte",
+   "serie": 1
+  },
+  {
+   "infinitif": "raconter",
+   "pronom": "tu",
+   "radical": "racont",
+   "terminaison": "es",
+   "forme": "racontes",
+   "serie": 1
+  },
+  {
+   "infinitif": "raconter",
+   "pronom": "elle",
+   "radical": "racont",
+   "terminaison": "e",
+   "forme": "raconte",
+   "serie": 1
+  },
+  {
+   "infinitif": "raconter",
+   "pronom": "nous",
+   "radical": "racont",
+   "terminaison": "ons",
+   "forme": "racontons",
+   "serie": 1
+  },
+  {
+   "infinitif": "raconter",
+   "pronom": "vous",
+   "radical": "racont",
+   "terminaison": "ez",
+   "forme": "racontez",
+   "serie": 1
+  },
+  {
+   "infinitif": "raconter",
+   "pronom": "elles",
+   "radical": "racont",
+   "terminaison": "ent",
+   "forme": "racontent",
+   "serie": 1
+  },
+  {
+   "infinitif": "cacher",
+   "pronom": "je",
+   "radical": "cach",
+   "terminaison": "e",
+   "forme": "cache",
+   "serie": 1
+  },
+  {
+   "infinitif": "cacher",
+   "pronom": "tu",
+   "radical": "cach",
+   "terminaison": "es",
+   "forme": "caches",
+   "serie": 1
+  },
+  {
+   "infinitif": "cacher",
+   "pronom": "il",
+   "radical": "cach",
+   "terminaison": "e",
+   "forme": "cache",
+   "serie": 1
+  },
+  {
+   "infinitif": "cacher",
+   "pronom": "nous",
+   "radical": "cach",
+   "terminaison": "ons",
+   "forme": "cachons",
+   "serie": 1
+  },
+  {
+   "infinitif": "cacher",
+   "pronom": "vous",
+   "radical": "cach",
+   "terminaison": "ez",
+   "forme": "cachez",
+   "serie": 1
+  },
+  {
+   "infinitif": "cacher",
+   "pronom": "ils",
+   "radical": "cach",
+   "terminaison": "ent",
+   "forme": "cachent",
+   "serie": 1
+  },
+  {
+   "infinitif": "inviter",
+   "pronom": "j'",
+   "radical": "invit",
+   "terminaison": "e",
+   "forme": "invite",
+   "serie": 1
+  },
+  {
+   "infinitif": "inviter",
+   "pronom": "tu",
+   "radical": "invit",
+   "terminaison": "es",
+   "forme": "invites",
+   "serie": 1
+  },
+  {
+   "infinitif": "inviter",
+   "pronom": "elle",
+   "radical": "invit",
+   "terminaison": "e",
+   "forme": "invite",
+   "serie": 1
+  },
+  {
+   "infinitif": "inviter",
+   "pronom": "nous",
+   "radical": "invit",
+   "terminaison": "ons",
+   "forme": "invitons",
+   "serie": 1
+  },
+  {
+   "infinitif": "inviter",
+   "pronom": "vous",
+   "radical": "invit",
+   "terminaison": "ez",
+   "forme": "invitez",
+   "serie": 1
+  },
+  {
+   "infinitif": "inviter",
+   "pronom": "elles",
+   "radical": "invit",
+   "terminaison": "ent",
+   "forme": "invitent",
+   "serie": 1
+  },
+  {
+   "infinitif": "préparer",
+   "pronom": "je",
+   "radical": "prépar",
+   "terminaison": "e",
+   "forme": "prépare",
+   "serie": 1
+  },
+  {
+   "infinitif": "préparer",
+   "pronom": "tu",
+   "radical": "prépar",
+   "terminaison": "es",
+   "forme": "prépares",
+   "serie": 1
+  },
+  {
+   "infinitif": "préparer",
+   "pronom": "il",
+   "radical": "prépar",
+   "terminaison": "e",
+   "forme": "prépare",
+   "serie": 1
+  },
+  {
+   "infinitif": "préparer",
+   "pronom": "nous",
+   "radical": "prépar",
+   "terminaison": "ons",
+   "forme": "préparons",
+   "serie": 1
+  },
+  {
+   "infinitif": "préparer",
+   "pronom": "vous",
+   "radical": "prépar",
+   "terminaison": "ez",
+   "forme": "préparez",
+   "serie": 1
+  },
+  {
+   "infinitif": "préparer",
+   "pronom": "ils",
+   "radical": "prépar",
+   "terminaison": "ent",
+   "forme": "préparent",
+   "serie": 1
+  },
+  {
+   "infinitif": "demander",
+   "pronom": "je",
+   "radical": "demand",
+   "terminaison": "e",
+   "forme": "demande",
+   "serie": 1
+  },
+  {
+   "infinitif": "demander",
+   "pronom": "tu",
+   "radical": "demand",
+   "terminaison": "es",
+   "forme": "demandes",
+   "serie": 1
+  },
+  {
+   "infinitif": "demander",
+   "pronom": "elle",
+   "radical": "demand",
+   "terminaison": "e",
+   "forme": "demande",
+   "serie": 1
+  },
+  {
+   "infinitif": "demander",
+   "pronom": "nous",
+   "radical": "demand",
+   "terminaison": "ons",
+   "forme": "demandons",
+   "serie": 1
+  },
+  {
+   "infinitif": "demander",
+   "pronom": "vous",
+   "radical": "demand",
+   "terminaison": "ez",
+   "forme": "demandez",
+   "serie": 1
+  },
+  {
+   "infinitif": "demander",
+   "pronom": "elles",
+   "radical": "demand",
+   "terminaison": "ent",
+   "forme": "demandent",
+   "serie": 1
+  },
+  {
+   "infinitif": "observer",
+   "pronom": "j'",
+   "radical": "observ",
+   "terminaison": "e",
+   "forme": "observe",
+   "serie": 1
+  },
+  {
+   "infinitif": "observer",
+   "pronom": "tu",
+   "radical": "observ",
+   "terminaison": "es",
+   "forme": "observes",
+   "serie": 1
+  },
+  {
+   "infinitif": "observer",
+   "pronom": "il",
+   "radical": "observ",
+   "terminaison": "e",
+   "forme": "observe",
+   "serie": 1
+  },
+  {
+   "infinitif": "observer",
+   "pronom": "nous",
+   "radical": "observ",
+   "terminaison": "ons",
+   "forme": "observons",
+   "serie": 1
+  },
+  {
+   "infinitif": "observer",
+   "pronom": "vous",
+   "radical": "observ",
+   "terminaison": "ez",
+   "forme": "observez",
+   "serie": 1
+  },
+  {
+   "infinitif": "observer",
+   "pronom": "ils",
+   "radical": "observ",
+   "terminaison": "ent",
+   "forme": "observent",
+   "serie": 1
+  },
+  {
+   "infinitif": "attraper",
+   "pronom": "j'",
+   "radical": "attrap",
+   "terminaison": "e",
+   "forme": "attrape",
+   "serie": 1
+  },
+  {
+   "infinitif": "attraper",
+   "pronom": "tu",
+   "radical": "attrap",
+   "terminaison": "es",
+   "forme": "attrapes",
+   "serie": 1
+  },
+  {
+   "infinitif": "attraper",
+   "pronom": "elle",
+   "radical": "attrap",
+   "terminaison": "e",
+   "forme": "attrape",
+   "serie": 1
+  },
+  {
+   "infinitif": "attraper",
+   "pronom": "nous",
+   "radical": "attrap",
+   "terminaison": "ons",
+   "forme": "attrapons",
+   "serie": 1
+  },
+  {
+   "infinitif": "attraper",
+   "pronom": "vous",
+   "radical": "attrap",
+   "terminaison": "ez",
+   "forme": "attrapez",
+   "serie": 1
+  },
+  {
+   "infinitif": "attraper",
+   "pronom": "elles",
+   "radical": "attrap",
+   "terminaison": "ent",
+   "forme": "attrapent",
+   "serie": 1
+  },
+  {
+   "infinitif": "deviner",
+   "pronom": "je",
+   "radical": "devin",
+   "terminaison": "e",
+   "forme": "devine",
+   "serie": 1
+  },
+  {
+   "infinitif": "deviner",
+   "pronom": "tu",
+   "radical": "devin",
+   "terminaison": "es",
+   "forme": "devines",
+   "serie": 1
+  },
+  {
+   "infinitif": "deviner",
+   "pronom": "il",
+   "radical": "devin",
+   "terminaison": "e",
+   "forme": "devine",
+   "serie": 1
+  },
+  {
+   "infinitif": "deviner",
+   "pronom": "nous",
+   "radical": "devin",
+   "terminaison": "ons",
+   "forme": "devinons",
+   "serie": 1
+  },
+  {
+   "infinitif": "deviner",
+   "pronom": "vous",
+   "radical": "devin",
+   "terminaison": "ez",
+   "forme": "devinez",
+   "serie": 1
+  },
+  {
+   "infinitif": "deviner",
+   "pronom": "ils",
+   "radical": "devin",
+   "terminaison": "ent",
+   "forme": "devinent",
+   "serie": 1
+  },
+  {
+   "infinitif": "compter",
+   "pronom": "je",
+   "radical": "compt",
+   "terminaison": "e",
+   "forme": "compte",
+   "serie": 1
+  },
+  {
+   "infinitif": "compter",
+   "pronom": "tu",
+   "radical": "compt",
+   "terminaison": "es",
+   "forme": "comptes",
+   "serie": 1
+  },
+  {
+   "infinitif": "compter",
+   "pronom": "elle",
+   "radical": "compt",
+   "terminaison": "e",
+   "forme": "compte",
+   "serie": 1
+  },
+  {
+   "infinitif": "compter",
+   "pronom": "nous",
+   "radical": "compt",
+   "terminaison": "ons",
+   "forme": "comptons",
+   "serie": 1
+  },
+  {
+   "infinitif": "compter",
+   "pronom": "vous",
+   "radical": "compt",
+   "terminaison": "ez",
+   "forme": "comptez",
+   "serie": 1
+  },
+  {
+   "infinitif": "compter",
+   "pronom": "elles",
+   "radical": "compt",
+   "terminaison": "ent",
+   "forme": "comptent",
+   "serie": 1
+  },
+  {
+   "infinitif": "travailler",
+   "pronom": "je",
+   "radical": "travaill",
+   "terminaison": "e",
+   "forme": "travaille",
+   "serie": 1
+  },
+  {
+   "infinitif": "travailler",
+   "pronom": "tu",
+   "radical": "travaill",
+   "terminaison": "es",
+   "forme": "travailles",
+   "serie": 1
+  },
+  {
+   "infinitif": "travailler",
+   "pronom": "il",
+   "radical": "travaill",
+   "terminaison": "e",
+   "forme": "travaille",
+   "serie": 1
+  },
+  {
+   "infinitif": "travailler",
+   "pronom": "nous",
+   "radical": "travaill",
+   "terminaison": "ons",
+   "forme": "travaillons",
+   "serie": 1
+  },
+  {
+   "infinitif": "travailler",
+   "pronom": "vous",
+   "radical": "travaill",
+   "terminaison": "ez",
+   "forme": "travaillez",
+   "serie": 1
+  },
+  {
+   "infinitif": "travailler",
+   "pronom": "ils",
+   "radical": "travaill",
+   "terminaison": "ent",
+   "forme": "travaillent",
+   "serie": 1
+  },
+  {
+   "infinitif": "aider",
+   "pronom": "j'",
+   "radical": "aid",
+   "terminaison": "e",
+   "forme": "aide",
+   "serie": 1
+  },
+  {
+   "infinitif": "aider",
+   "pronom": "tu",
+   "radical": "aid",
+   "terminaison": "es",
+   "forme": "aides",
+   "serie": 1
+  },
+  {
+   "infinitif": "aider",
+   "pronom": "elle",
+   "radical": "aid",
+   "terminaison": "e",
+   "forme": "aide",
+   "serie": 1
+  },
+  {
+   "infinitif": "aider",
+   "pronom": "nous",
+   "radical": "aid",
+   "terminaison": "ons",
+   "forme": "aidons",
+   "serie": 1
+  },
+  {
+   "infinitif": "aider",
+   "pronom": "vous",
+   "radical": "aid",
+   "terminaison": "ez",
+   "forme": "aidez",
+   "serie": 1
+  },
+  {
+   "infinitif": "aider",
+   "pronom": "elles",
+   "radical": "aid",
+   "terminaison": "ent",
+   "forme": "aident",
+   "serie": 1
   }
  ],
  "pagaille": [
@@ -13672,6 +15285,1308 @@
    ],
    "intrus": "lettre",
    "place": "entre lampe et limace"
+  }
+ ],
+ "voleur": [
+  {
+   "type": "nombre",
+   "groupe": "le bateau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« le » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "un chapeau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« un » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ce gâteau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ce » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mon couteau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« mon » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ton tableau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ton » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "le bureau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« le » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "un drapeau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« un » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ce château",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ce » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mon chameau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« mon » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ton corbeau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ton » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "le rideau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« le » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "un marteau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« un » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ce morceau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ce » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mon ruisseau",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« mon » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ton jeu",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ton » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "le feu",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« le » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "un cheveu",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« un » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ce neveu",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ce » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "un indice",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« un » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ta preuve",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ta » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "le carnet",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« le » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "un badge",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« un » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ce dossier",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ce » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mon témoin",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« mon » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ton masque",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ton » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "la lampe",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« la » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "un crayon",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« un » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "une empreinte",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« une » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mon gardien",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« mon » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ta cellule",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ta » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "la piste",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« la » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "une trace",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« une » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "cette serrure",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« cette » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mon message",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« mon » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ton secret",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ton » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "le mandat",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« le » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "une prison",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« une » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "cette enquête",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« cette » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mon timbre",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« mon » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ta ville",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ta » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "le champignon",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« le » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "une rue",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« une » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ce bonbon",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ce » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mon dessin",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« mon » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ta lettre",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ta » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "le village",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« le » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "une bougie",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« une » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "cette fenêtre",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« cette » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ma montre",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ma » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ton sifflet",
+   "reponse": "singulier",
+   "serie": 1,
+   "aide": "« ton » est un déterminant du singulier."
+  },
+  {
+   "type": "nombre",
+   "groupe": "tes bateaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« tes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ces chapeaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« ces » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "trois gâteaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« trois » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "deux couteaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« deux » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "les tableaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« les » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "des bureaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« des » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mes drapeaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« mes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "tes châteaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« tes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ces chameaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« ces » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "trois corbeaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« trois » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "deux rideaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« deux » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "les marteaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« les » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "des morceaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« des » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mes ruisseaux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« mes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "tes jeux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« tes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ces feux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« ces » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "trois cheveux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« trois » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "deux neveux",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« deux » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "les indices",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« les » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "des preuves",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« des » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mes carnets",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« mes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "tes badges",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« tes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ces dossiers",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« ces » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "trois témoins",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« trois » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "deux masques",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« deux » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "les lampes",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« les » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "des crayons",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« des » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mes empreintes",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« mes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "tes gardiens",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« tes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ces cellules",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« ces » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "trois pistes",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« trois » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "deux traces",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« deux » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "les serrures",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« les » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "des messages",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« des » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mes secrets",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« mes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "tes mandats",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« tes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ces prisons",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« ces » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "trois enquêtes",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« trois » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "deux timbres",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« deux » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "les villes",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« les » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "des champignons",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« des » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mes rues",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« mes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "tes bonbons",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« tes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "ces dessins",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« ces » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "trois lettres",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« trois » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "deux villages",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« deux » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "les bougies",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« les » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "des fenêtres",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« des » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "mes montres",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« mes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "nombre",
+   "groupe": "tes sifflets",
+   "reponse": "pluriel",
+   "serie": 1,
+   "aide": "« tes » est un déterminant du pluriel, et le nom porte sa marque."
+  },
+  {
+   "type": "marque",
+   "groupe": "les bateau",
+   "mot": "les bateaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« les » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "des chapeau",
+   "mot": "des chapeaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« des » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "mes gâteau",
+   "mot": "mes gâteaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« mes » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "tes couteau",
+   "mot": "tes couteaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« tes » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "ces tableau",
+   "mot": "ces tableaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« ces » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "trois bureau",
+   "mot": "trois bureaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« trois » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "deux drapeau",
+   "mot": "deux drapeaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« deux » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "les château",
+   "mot": "les châteaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« les » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "des chameau",
+   "mot": "des chameaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« des » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "mes corbeau",
+   "mot": "mes corbeaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« mes » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "tes rideau",
+   "mot": "tes rideaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« tes » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "ces marteau",
+   "mot": "ces marteaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« ces » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "trois morceau",
+   "mot": "trois morceaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« trois » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "deux ruisseau",
+   "mot": "deux ruisseaux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« deux » annonce plusieurs. Les noms en -eau prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "les jeu",
+   "mot": "les jeux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« les » annonce plusieurs. Les noms en -eu prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "des feu",
+   "mot": "des feux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« des » annonce plusieurs. Les noms en -eu prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "mes cheveu",
+   "mot": "mes cheveux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« mes » annonce plusieurs. Les noms en -eu prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "tes neveu",
+   "mot": "tes neveux",
+   "fin": "x",
+   "serie": 1,
+   "aide": "« tes » annonce plusieurs. Les noms en -eu prennent un x au pluriel."
+  },
+  {
+   "type": "marque",
+   "groupe": "mes indice",
+   "mot": "mes indices",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« mes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "tes preuve",
+   "mot": "tes preuves",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« tes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "ces carnet",
+   "mot": "ces carnets",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« ces » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "trois badge",
+   "mot": "trois badges",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« trois » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "deux dossier",
+   "mot": "deux dossiers",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« deux » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "les témoin",
+   "mot": "les témoins",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« les » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "des masque",
+   "mot": "des masques",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« des » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "mes lampe",
+   "mot": "mes lampes",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« mes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "tes crayon",
+   "mot": "tes crayons",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« tes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "ces empreinte",
+   "mot": "ces empreintes",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« ces » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "trois gardien",
+   "mot": "trois gardiens",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« trois » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "deux cellule",
+   "mot": "deux cellules",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« deux » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "les piste",
+   "mot": "les pistes",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« les » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "des trace",
+   "mot": "des traces",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« des » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "mes serrure",
+   "mot": "mes serrures",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« mes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "tes message",
+   "mot": "tes messages",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« tes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "ces secret",
+   "mot": "ces secrets",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« ces » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "trois mandat",
+   "mot": "trois mandats",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« trois » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "deux prison",
+   "mot": "deux prisons",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« deux » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "les enquête",
+   "mot": "les enquêtes",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« les » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "des timbre",
+   "mot": "des timbres",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« des » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "mes ville",
+   "mot": "mes villes",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« mes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "tes champignon",
+   "mot": "tes champignons",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« tes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "ces rue",
+   "mot": "ces rues",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« ces » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "trois bonbon",
+   "mot": "trois bonbons",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« trois » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "deux dessin",
+   "mot": "deux dessins",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« deux » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "les lettre",
+   "mot": "les lettres",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« les » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "des village",
+   "mot": "des villages",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« des » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "mes bougie",
+   "mot": "mes bougies",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« mes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "tes fenêtre",
+   "mot": "tes fenêtres",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« tes » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "ces montre",
+   "mot": "ces montres",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« ces » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "trois sifflet",
+   "mot": "trois sifflets",
+   "fin": "s",
+   "serie": 1,
+   "aide": "« trois » annonce plusieurs : le nom prend un s."
+  },
+  {
+   "type": "marque",
+   "groupe": "un bateau",
+   "mot": "un bateau",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« un » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "mon gâteau",
+   "mot": "mon gâteau",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« mon » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "le tableau",
+   "mot": "le tableau",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« le » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "ce drapeau",
+   "mot": "ce drapeau",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« ce » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "ton chameau",
+   "mot": "ton chameau",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« ton » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "un rideau",
+   "mot": "un rideau",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« un » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "mon morceau",
+   "mot": "mon morceau",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« mon » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "le jeu",
+   "mot": "le jeu",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« le » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "ce cheveu",
+   "mot": "ce cheveu",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« ce » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "cet indice",
+   "mot": "cet indice",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« cet » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "un carnet",
+   "mot": "un carnet",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« un » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "mon dossier",
+   "mot": "mon dossier",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« mon » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "le masque",
+   "mot": "le masque",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« le » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "ce crayon",
+   "mot": "ce crayon",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« ce » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "ton gardien",
+   "mot": "ton gardien",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« ton » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "une piste",
+   "mot": "une piste",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« une » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "ma serrure",
+   "mot": "ma serrure",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« ma » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "le secret",
+   "mot": "le secret",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« le » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "cette prison",
+   "mot": "cette prison",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« cette » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "ton timbre",
+   "mot": "ton timbre",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« ton » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "un champignon",
+   "mot": "un champignon",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« un » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "mon bonbon",
+   "mot": "mon bonbon",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« mon » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "la lettre",
+   "mot": "la lettre",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« la » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "cette bougie",
+   "mot": "cette bougie",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« cette » annonce un seul : le nom reste au singulier, il ne prend rien."
+  },
+  {
+   "type": "marque",
+   "groupe": "ta montre",
+   "mot": "ta montre",
+   "fin": "rien",
+   "serie": 1,
+   "aide": "« ta » annonce un seul : le nom reste au singulier, il ne prend rien."
   }
  ]
 }

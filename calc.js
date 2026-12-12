@@ -43,13 +43,26 @@ function activeOpsForFilou(filou){
   }
   return ops.length ? ops : (filou==="tables" ? ["mul"] : ["add"]);
 }
+/* ---------- Complément de 100 (Le Faussaire des Retenues) ----------
+   Le calcul arrive toujours à 100 : l'enfant cherche le nombre qui manque. */
+function genCent(){
+  const a = rnd(1,99);
+  return {op:"add", a:a, b:100-a, r:100-a, form:"cent"};
+}
 function generate(){
   const kind = currentKind();
-  if(kind==="dictee") return generateWord();
+  if(S.mode==="cent"){
+    let q, guard=0;
+    do{ q=genCent(); } while(q.a===S.lastCent && guard++<20);
+    S.lastCent=q.a; S.q=q; S.input=""; render(); lanceChronoCent();
+    return;
+  }
+  if(kind==="dictee") return;   // la dictée déroule sa séance, elle ne tire pas mot à mot
   if(kind==="trou"||kind==="correction") return generateItem();
   if(kind==="verbe"||kind==="habille"||kind==="infinitif") return generateDItem();
   if(kind==="habiller") return generateCItem();
   if(kind==="ordre"||kind==="intrus") return generatePItem();
+  if(kind==="nombre"||kind==="marque") return generateVItem();
   let q, key, guard=0;
   do{
     const op = pick(activeOpsForFilou(S.filou));

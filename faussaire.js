@@ -1,25 +1,33 @@
+/* ---------- La dictée : l'enfant écrit sur son cahier ----------
+   L'app dicte, l'enfant écrit à la main, puis il demande la correction et se juge lui-même.
+   Pas de coffre ni de mode infini ici : une séance est un nombre de mots choisi au départ,
+   suivi des phrases des séries cochées (la phrase du ★ d'abord, puis celle du ★★). */
 function poolFaussaire(){
   const active = new Set(curCfg().series);
   return CONTENU.dictee.filter(w=>active.has(w.serie));
 }
-function pickWord(){
-  const pool = poolFaussaire();
-  if(!pool.length) return null;
-  let w, guard=0;
-  do{ w = pick(pool); } while(w.mot===S.lastWord && guard++<20);
-  S.lastWord = w.mot;
-  return w;
-}
-function generateWord(){
-  S.word = pickWord(); S.input=""; S.spoken=false; render();
-}
+const estPhrase = w => (w && w.type==="phrase");
+/* Tolérances d'écriture, utilisées par les épreuves du Déguiseur : majuscules et espaces en trop ignorées. */
 function normWord(s){ return String(s||"").trim().toLowerCase().replace(/\s+/g," "); }
-function checkWord(w, typed){
-  const t = normWord(typed);
-  if(t===normWord(w.mot)) return {ok:true, usedAlt:false};
-  if(w.alt && w.alt.some(a=>normWord(a)===t)) return {ok:true, usedAlt:true};
-  return {ok:false};
+function construireSeance(nbMots){
+  const pool = poolFaussaire();
+  const mots = pool.filter(w=>!estPhrase(w));
+  const phrases = pool.filter(estPhrase)
+    .sort((a,b)=> (a.serie-b.serie) || ((a.niveau||1)-(b.niveau||1)));
+  /* On pioche sans répétition tant qu'il reste des mots non tirés : une séance de 20 mots
+     sur une série de 10 fait donc deux fois le tour, mais jamais deux fois le même d'affilée. */
+  const tirage=[]; let reste=[];
+  while(tirage.length<nbMots && mots.length){
+    if(!reste.length) reste = shuffle(mots);
+    const suivant = reste.pop();
+    if(tirage.length && suivant.mot===tirage[tirage.length-1].mot && reste.length){
+      reste.unshift(suivant); continue;
+    }
+    tirage.push(suivant);
+  }
+  return tirage.concat(phrases);
 }
+function itemDictee(){ return (S.seance||[])[S.seanceIdx] || null; }
 function speakText(text){
   try{
     if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined") return false;
@@ -30,32 +38,103 @@ function speakText(text){
     return true;
   }catch(e){ return false; }
 }
-function renderDictee(){
-  if(!S.word) return;
-  const ans=$("answer"); ans.textContent=S.input; ans.classList.toggle("empty",!S.input); fitAnswer();
-  $("word-listen").textContent = S.spoken ? "Réécouter" : "Écouter";
-  const p=$("progress");
-  if(S.mode==="infini"){ p.textContent = S.newRec ? `Série : ${S.streak} · Nouveau record !` : `Série : ${S.streak} · Record : ${S.records[S.recKey]||0}`; p.classList.toggle("rec",S.newRec); }
-  else { p.textContent = `Verrous ouverts : ${S.streak} sur ${curCfg().target}`; p.classList.remove("rec"); }
-  document.querySelectorAll(".bolt").forEach((el,i)=>el.classList.toggle("done", i<S.streak));
+function demarrerDictee(nbMots){
+  if(minuteurDue()) return showMinuteurLock();
+  S.mode = "dictee"; S.recKey = scopedKey("faussaire");
+  S.dicteeTotal = nbMots;
+  S.seance = construireSeance(nbMots);
+  S.seanceIdx = 0; S.dicteeJustes = 0; S.locked = false;
+  stopFx(); clearMontreInterval();
+  $("home").classList.remove("show");
+  $("vault").classList.remove("open"); $("again").style.display="none";
+  applyKindUI(); leadText(); buildBolts();
+  presenterItem();
 }
-function helpWord(w){
-  let html = `La bonne réponse était : <b>${w.mot}</b>`;
-  if(w.piege) html += `<span class="note">Piège : ${w.piege}</span>`;
-  return html;
+function presenterItem(){
+  S.dicteeStep = "ecrire"; S.spoken = false;
+  render();
+  const it = itemDictee();
+  if(it && speakText(it.mot)){ S.spoken = true; render(); }
 }
-function submitWord(){
-  if(S.locked || !S.input || !S.word) return;
-  curStats().tries++;
-  const res = checkWord(S.word, S.input);
-  if(res.ok){
-    const note = res.usedAlt ? `L'école écrit plutôt : « ${S.word.mot} ».` : null;
-    handleFaussaireSuccess(note);
-  }else{
-    const msg = `Tu as écrit <b>${S.input}</b>. La bonne réponse était <b>${S.word.mot}</b>.`;
-    handleFaussaireError(msg, helpWord(S.word));
+function dicteeAEcrit(){
+  if(S.dicteeStep!=="ecrire" || !itemDictee()) return;
+  S.dicteeStep = "corriger";
+  render();
+}
+function dicteeJuge(juste){
+  if(S.dicteeStep!=="corriger" || !itemDictee()) return;
+  const st = curStats();
+  st.tries++; if(!juste) st.errors++;
+  if(juste) S.dicteeJustes++;
+  saveStats();
+  S.seanceIdx++;
+  if(S.seanceIdx >= S.seance.length){
+    S.dicteeStep = "fin"; S.locked = true;
+    curStats().opens++; saveStats();
+    render();
+    $("again").style.display = "inline-block";
+    if(S.dicteeJustes === S.seance.length && S.seance.length) fireworks(4000);
+    return;
+  }
+  presenterItem();
+}
+/* La plaque du coffre est petite : on réduit la phrase révélée jusqu'à ce que tout
+   (phrase, piège et compteur) tienne à l'intérieur, au lieu de déborder sur la porte. */
+function ajusterRevele(){
+  const plaque = document.querySelector(".plate"), z = $("word-zones");
+  z.style.fontSize = "";
+  let garde = 0;
+  while(plaque.scrollHeight > plaque.clientHeight + 1 && garde++ < 40){
+    const taille = parseFloat(window.getComputedStyle(z).fontSize);
+    if(!(taille > 7)) break;
+    z.style.fontSize = (taille * 0.93) + "px";
   }
 }
+function renderDictee(){
+  const it = itemDictee();
+  const p = $("progress");
+  $("dic-ecrit").style.display = (S.dicteeStep==="ecrire" && it) ? "" : "none";
+  const correction = (S.dicteeStep==="corriger" && it) ? "" : "none";
+  $("dic-juste").style.display = correction;
+  $("dic-faux").style.display = correction;
+  if(S.dicteeStep === "fin"){
+    $("word-zones").style.display = "none";
+    $("word-listen").style.display = "none";
+    $("word-note").textContent = "";
+    $("calc").style.display = "block";
+    $("calc").textContent = `${S.dicteeJustes} / ${S.seance.length}`;
+    $("calc").classList.remove("long");
+    p.textContent = S.dicteeJustes === S.seance.length ? "Sans faute !" : "Dictée terminée.";
+    p.classList.remove("rec");
+    return;
+  }
+  $("calc").style.display = "none";
+  if(!it){
+    $("word-zones").style.display="none"; $("word-listen").style.display="none";
+    $("word-note").textContent = "Aucune série réglée pour ce profil.";
+    p.textContent = ""; return;
+  }
+  $("word-listen").style.display = "inline-block";
+  $("word-listen").textContent = S.spoken ? "Réécouter" : "Écouter";
+  if(S.dicteeStep === "corriger"){
+    const z = $("word-zones");
+    z.style.display = "block";
+    z.classList.toggle("phrase", estPhrase(it));
+    z.innerHTML = `<span>${it.mot}</span>`;
+    $("word-note").textContent = it.piege ? "Piège : " + it.piege : "";
+    if(estPhrase(it)) ajusterRevele(); else { z.style.fontSize=""; fitWordZones(); }
+  }else{
+    $("word-zones").style.display = "none";
+    $("word-zones").classList.remove("phrase");
+    $("word-note").textContent = "";
+  }
+  const quoi = estPhrase(it) ? "Phrase" : "Mot";
+  p.textContent = `${quoi} ${S.seanceIdx+1} sur ${S.seance.length}`;
+  p.classList.remove("rec");
+}
+$("dic-ecrit").addEventListener("click", dicteeAEcrit);
+$("dic-juste").addEventListener("click", ()=>dicteeJuge(true));
+$("dic-faux").addEventListener("click", ()=>dicteeJuge(false));
 
 /* ---------- résultat partagé des 3 épreuves du Faussaire ---------- */
 function handleFaussaireSuccess(noteMsg){

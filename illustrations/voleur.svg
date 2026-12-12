@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+<rect x="4" y="4" width="192" height="232" rx="22" fill="#fff3d6"/>
+<ellipse cx="100" cy="222" rx="62" ry="8" fill="#000" opacity=".12"/>
+
+<path d="M64 222 L70 148 Q100 134 130 148 L136 222 Z" fill="#2d2d2d" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 156 Q46 150 42 124" fill="none" stroke="#222" stroke-width="13" stroke-linecap="round"/>
+<path d="M70 156 Q46 150 42 124" fill="none" stroke="#2d2d2d" stroke-width="7" stroke-linecap="round"/>
+<!-- filet à papillons plein de S -->
+<line x1="44" y1="160" x2="30" y2="62" stroke="#7a4b2a" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="30" cy="48" rx="22" ry="16" fill="#fff" fill-opacity=".7" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="16" y="56" font-family="Fredoka" font-weight="700" font-size="18" fill="#d64545">s</text>
+<text x="30" y="50" font-family="Fredoka" font-weight="700" font-size="16" fill="#2a9d8f">x</text>
+<text x="38" y="60" font-family="Fredoka" font-weight="700" font-size="14" fill="#1f3a5f">s</text>
+<circle cx="41" cy="122" r="7" fill="#f5cfa8" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- tête -->
+<circle cx="100" cy="100" r="34" fill="#f5cfa8" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 96 Q100 104 134 96 L134 86 Q100 94 66 86Z" fill="#d64545" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88" cy="91" r="4" fill="#222"/><circle cx="112" cy="91" r="4" fill="#222"/>
+<path d="M88 116 Q96 112 100 118 Q104 112 112 116" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- grand S sur le pull -->
+<text x="84" y="206" font-family="Fredoka" font-weight="700" font-size="44" fill="#f2b134">S</text>
+<path d="M68 80 Q72 56 100 56 Q128 56 132 80 Z" fill="#2d2d2d" stroke="#222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
